@@ -129,8 +129,15 @@
             <ul class="pj-tools" aria-label="Tools used"><li>n8n</li><li>Google Gemini</li><li>Google Sheets</li></ul>
             <p class="pj-links"><span data-assistant-only hidden><button type="button" class="pj-try" data-assistant-open>Try it: AI assistant <span aria-hidden="true">&rarr;</span></button></span> <a class="pj-sub" href="#sp-d-chat" data-sp-open="chat" data-sp-group="project" aria-haspopup="dialog">How it&rsquo;s built</a></p>
           </li>
+          <li class="pj-card pj-c6">
+            <div class="pj-top"><span class="pj-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><p class="pj-tag pj-tag-real">Real work &middot; details anonymised</p></div>
+            <h3 class="pj-h">Daily check automation</h3>
+            <p class="pj-out">A daily check that used to be started by hand now runs before the shift, so the team only works the items that need a person.</p>
+            <ul class="pj-tools" aria-label="Tools used"><li>Power Automate</li><li>SharePoint</li><li>Python</li><li>Task Scheduler</li></ul>
+            <p class="pj-links"><a class="pj-more" href="#sp-d-daily" data-sp-open="daily" data-sp-group="project" aria-haspopup="dialog"><span>See how it&rsquo;s built</span> <span class="pj-arr" aria-hidden="true">&rarr;</span></a></p>
+          </li>
         </ul>
-        <p class="v6-proof-note">Built by me and tested with sample data, not client projects. Your solution would be built around your own tools, processes and business rules.</p>
+        <p class="v6-proof-note">Sample workflows are built by me and tested with sample data, not client projects. The daily check automation is real work, shared with permission and with details anonymised. Your solution would be built around your own tools, processes and business rules.</p>
         <p class="v6-proof-note">The samples use Google tools. The same approach can be built with Microsoft 365 and Excel, and connected to other software you already use where it allows.</p>
 
         <p class="v6-close">Not every business problem needs AI. I use the simplest practical approach that gets the job done reliably.</p>
@@ -238,6 +245,27 @@
             </div>
             <div class="sp-block sp-result"><h4 class="sp-sub">What improves</h4><p>Questions are answered at any time, within limits I set.</p></div>
             <p class="built-try" data-assistant-only hidden><a href="#built" data-assistant-open data-sp-leave>Try it: ask the assistant <span aria-hidden="true">&rarr;</span></a></p>
+          </article>
+          <article class="sp-detail" id="sp-d-daily" data-sp-detail="daily" aria-labelledby="sp-h-daily">
+            <p class="sp-tag">Real work &middot; details anonymised</p>
+            <h3 class="sp-detail-h" id="sp-h-daily">Daily checks ready before the shift starts.</h3>
+            <p class="sp-intro">I automated a daily check that used to be started by hand each morning. It now runs on its own before anyone logs in.</p>
+            <div class="sp-block sp-built"><h4 class="sp-sub">How it&rsquo;s built</h4>
+              <figure class="sp-shot sp-shot-tall"><a href="assets/workflows/daily-check-flow.webp" target="_blank" rel="noopener"><img src="assets/workflows/daily-check-flow.webp" alt="Power Automate flow: when a new email arrives, each attachment is checked and saved as a file in SharePoint" width="665" height="600" loading="lazy" decoding="async"></a><figcaption>The real Power Automate flow that saves the report to a shared folder. <a href="assets/workflows/daily-check-flow.webp" target="_blank" rel="noopener">Open full size</a></figcaption></figure>
+              <figure class="sp-shot"><a href="assets/workflows/daily-check-schedule.webp" target="_blank" rel="noopener"><img src="assets/workflows/daily-check-schedule.webp" alt="Task Scheduler trigger: daily at 5:10 AM, enabled" width="702" height="64" loading="lazy" decoding="async"></a><figcaption>The real schedule: the check starts at 5:10&nbsp;am every day.</figcaption></figure>
+              <p class="sp-tools"><strong>Tools used:</strong> Power Automate &middot; SharePoint &middot; Python &middot; Windows Task Scheduler &middot; API</p>
+              <p class="built-safe"><strong>If a run stops:</strong> each item is saved as soon as it&rsquo;s checked, and the next run carries on where it left off.</p>
+            </div>
+            <div class="sp-block sp-problem"><h4 class="sp-sub">The problem</h4><p>Each morning someone had to download a report from an email, save it, start the check by hand and wait for it to finish before work could begin. Items still open were checked again every day.</p></div>
+            <div class="sp-block"><h4 class="sp-sub">What happens</h4><ol class="sp-does"><li>The daily report arrives by email at about 5&nbsp;am, and Power Automate saves it to a shared folder.</li><li>At 5:10&nbsp;am the check starts on its own, with nobody at the computer.</li><li>Items already checked in earlier runs are skipped.</li><li>Each new item is checked against the latest readings and marked Resolved or Needs a person, with the reason.</li><li>Results are saved to a summary file, and the report is filed as done.</li></ol></div>
+            <div class="sp-block sp-example"><h4 class="sp-sub">What the team receives &mdash; synthetic data</h4>
+              <table class="dash-table"><thead><tr><th scope="col">Item</th><th scope="col">Reason</th><th scope="col">Outcome</th></tr></thead><tbody><tr><td>ITEM-2041</td><td>Change explained by the latest readings</td><td><span class="pill pill-ok">Resolved</span></td></tr><tr><td>ITEM-2042</td><td>Reading missing for the period</td><td><span class="pill pill-amber">Needs a person</span></td></tr><tr><td>ITEM-2043</td><td>Checked in an earlier run</td><td><span class="pill">Skipped</span></td></tr></tbody></table>
+              <p class="sp-example-note">Fictional records, not real company data.</p>
+            </div>
+            <div class="sp-block"><h4 class="sp-sub">Human oversight</h4><p>Anything the agreed rules can&rsquo;t confirm is left for a person, with the reason, instead of being closed automatically.</p></div>
+            <div class="sp-block sp-result"><h4 class="sp-sub">The result</h4><p>The results are ready by the start of the shift, and the team only works the items that need a person. In an unattended run, 415 items were checked in about 50 minutes.</p></div>
+            <p class="v6-foot">Real workflow, shared with permission. Names, systems and data are left out.</p>
+            <p class="v6-dlg-cta"><a class="btn btn-primary" href="contact/#contact-form-area" data-sp-leave>Discuss a similar improvement</a></p>
           </article>
           <article class="sp-detail" id="sp-d-exp-meter" data-sp-detail="exp-meter" aria-labelledby="sp-h-exp-meter">
             <p class="sp-tag">Previous professional experience</p>

@@ -6036,6 +6036,7 @@ dialog.cs.sp-dlg, dialog.cs.sp-dlg:not([open]) { width: min(46rem, calc(100vw - 
 .sp-built { padding: 0.8rem 0.9rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
 .sp-built .built-safe { margin: 0 0 0.6rem; }
 .sp-built .sp-shot { max-width: none; margin-bottom: 0.5rem; }
+.sp-built .sp-shot.sp-shot-tall { max-width: 24rem; }
 .sp-built .sp-tools { margin: 0; }
 
 /* ===== 25 Nov 2026: six-section page (Jeff + ChatGPT final structure). Solution tiles, live tools, proof, safeguards. */
@@ -6353,6 +6354,7 @@ main > section#faq { background: var(--tint); }
 .pj-tag-live { display: inline-flex; align-items: center; gap: 0.4rem; color: #2f7552; }
 .pj-tag-live::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #3fae7a; box-shadow: 0 0 0 3px rgba(63, 174, 122, 0.18); }
 .pj-tag-ind { color: #8a6516; }
+.pj-tag-real { color: #2d5a8a; }
 .pj-h { margin: 0.2rem 0 0; font-size: 1.15rem; line-height: 1.25; }
 .pj-out { margin: 0; color: #2b3b3f; font-size: 0.98rem; line-height: 1.55; }
 .pj-tools { list-style: none; padding: 0; margin: 0.15rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }

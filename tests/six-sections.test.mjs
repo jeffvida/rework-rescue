@@ -36,18 +36,20 @@ test('hero (26 Nov v13): short copy, problems → AI & Automation → result, on
   for (const t of ['Written scope and price before work begins.', 'You own what I build.', '30 days of fixes within the agreed scope.']) assert.ok(cta.includes(`<span>${t}</span>`), t);
 });
 
-test('Projects (27 Nov, option B): one grid — three sample workflows + two live tools; no repeat of the hero problems', async () => {
+test('Projects (27 Nov, option B): one grid — three sample workflows + two live tools + one real-work project (1 Dec); no repeat of the hero problems', async () => {
   const h = await page();
   const sec = h.slice(h.indexOf('id="services"'), h.indexOf('id="experience"'));
   assert.match(sec, /<p class="eyebrow">Projects<\/p>\s*<h2 id="services-h">Projects I&rsquo;ve built and tested\.<\/h2>/);
   assert.match(sec, /tested with sample data, not client projects\./);
+  assert.match(sec, /The daily check automation is real work, shared with permission and with details anonymised\./);
   const cards = [...sec.matchAll(/<li class="pj-card [^"]+">([\s\S]*?)<\/p>\s*<\/li>/g)].map((m) => m[1]);
-  assert.equal(cards.length, 5);
+  assert.equal(cards.length, 6);
   const names = cards.map((c) => c.match(/<h3 class="pj-h">([^<]+)<\/h3>/)[1]);
-  assert.deepEqual(names, ['Enquiry tracker', 'Self-checking weekly report', 'Job-to-invoice check', 'Online booking', 'AI website assistant']);
+  assert.deepEqual(names, ['Enquiry tracker', 'Self-checking weekly report', 'Job-to-invoice check', 'Online booking', 'AI website assistant', 'Daily check automation']);
   cards.slice(0, 3).forEach((c) => assert.match(c, /<p class="pj-tag">Sample workflow<\/p>/));
-  cards.slice(3).forEach((c) => assert.match(c, /<p class="pj-tag pj-tag-live">Live on this site<\/p>/));
-  ['enquiry', 'report', 'invoice', 'booking', 'chat'].forEach((id, i) => assert.ok(cards[i].includes(`data-sp-open="${id}" data-sp-group="project"`), id));
+  cards.slice(3, 5).forEach((c) => assert.match(c, /<p class="pj-tag pj-tag-live">Live on this site<\/p>/));
+  assert.match(cards[5], /<p class="pj-tag pj-tag-real">Real work &middot; details anonymised<\/p>/);
+  ['enquiry', 'report', 'invoice', 'booking', 'chat', 'daily'].forEach((id, i) => assert.ok(cards[i].includes(`data-sp-open="${id}" data-sp-group="project"`), id));
   cards.forEach((c) => assert.match(c, /<ul class="pj-tools" aria-label="Tools used">/));
   for (const m of sec.matchAll(/class="pj-try"[^>]*>([^<]+)/g)) assert.match(m[1], /^Try it: /);
   const grid = sec.slice(0, sec.indexOf('data-sp-details'));

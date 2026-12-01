@@ -6370,6 +6370,15 @@ main > section#faq { background: var(--tint); }
 .pj-try:hover, .pj-try:focus-visible { background: #24665d; }
 .pj-sub { font-size: 0.9rem; color: var(--muted); text-decoration: underline; text-underline-offset: 0.18em; padding-block: 0.6rem; }
 .pj-sub:hover { color: var(--ink); }
+/* 1 Dec: whole card opens its pop-up (stretched link); "Try it" buttons stay on top and keep their own action. */
+.pj-card { position: relative; cursor: pointer; }
+.pj-more::after, .pj-sub::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.pj-try { position: relative; z-index: 1; }
+.pj-card:hover .pj-more { background: var(--teal); color: #fff; }
+.pj-card:hover .pj-more .pj-arr { transform: translateX(3px); }
+.pj-card:hover .pj-sub { color: var(--ink); }
+.pj-card:focus-within { outline: 2px solid var(--teal); outline-offset: 3px; }
+.pj-card:focus-within:not(:has(:focus-visible)) { outline: none; }
 .v6-help .pj-grid + .v6-proof-note { margin-top: 1.2rem; }
 @media (max-width: 62rem) { .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .pj-grid { grid-template-columns: minmax(0, 1fr); margin-top: 1.4rem; gap: 1rem; } .pj-card { padding: 1.15rem 1.1rem 1rem; } }
